@@ -31,7 +31,7 @@ def list_project_tasks(
     statement = (
         select(Task)
         .where(Task.project_id == project_id)
-        .order_by(Task.created_at.desc())
+        .order_by(Task.created_at.desc(), Task.id.desc())
     )
     return list(session.exec(statement).all())
 
