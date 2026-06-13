@@ -10,6 +10,7 @@ def test_project_create_list_get_update_delete_flow(client):
     assert created["name"] == "API Sample"
     assert created["description"] == "Portfolio backend sample"
     assert "created_at" in created
+    assert created["created_at"].endswith(("Z", "+00:00"))
 
     list_response = client.get("/projects")
     assert list_response.status_code == 200

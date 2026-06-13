@@ -1,10 +1,19 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Literal
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, field_serializer
 from sqlmodel import Field, SQLModel
 
 TaskStatus = Literal["todo", "in_progress", "done"]
+
+
+def serialize_utc_datetime(value: datetime) -> str:
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=UTC)
+    else:
+        value = value.astimezone(UTC)
+
+    return value.isoformat().replace("+00:00", "Z")
 
 
 class ProjectCreate(SQLModel):
@@ -22,6 +31,10 @@ class ProjectRead(ProjectCreate):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+    @field_serializer("created_at")
+    def serialize_created_at(self, value: datetime) -> str:
+        return serialize_utc_datetime(value)
 
 
 class TaskCreate(SQLModel):
@@ -42,3 +55,7 @@ class TaskRead(TaskCreate):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+    @field_serializer("created_at")
+    def serialize_created_at(self, value: datetime) -> str:
+        return serialize_utc_datetime(value)
