@@ -28,7 +28,11 @@ def list_project_tasks(
     session: Session = Depends(get_session),
 ) -> list[Task]:
     get_project_or_404(project_id, session)
-    statement = select(Task).where(Task.project_id == project_id).order_by(Task.id)
+    statement = (
+        select(Task)
+        .where(Task.project_id == project_id)
+        .order_by(Task.created_at.desc())
+    )
     return list(session.exec(statement).all())
 
 

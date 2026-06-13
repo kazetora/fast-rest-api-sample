@@ -55,6 +55,29 @@ def test_task_create_list_get_update_delete_flow(client):
     assert missing_response.json() == {"detail": "Task not found"}
 
 
+def test_project_tasks_list_newest_first(client):
+    project_id = create_project(client)
+
+    first_response = client.post(
+        f"/projects/{project_id}/tasks",
+        json={"title": "First task", "status": "todo"},
+    )
+    assert first_response.status_code == 201
+    first = first_response.json()
+
+    second_response = client.post(
+        f"/projects/{project_id}/tasks",
+        json={"title": "Second task", "status": "todo"},
+    )
+    assert second_response.status_code == 201
+    second = second_response.json()
+
+    list_response = client.get(f"/projects/{project_id}/tasks")
+
+    assert list_response.status_code == 200
+    assert list_response.json() == [second, first]
+
+
 def test_tasks_require_existing_project(client):
     list_response = client.get("/projects/999/tasks")
     assert list_response.status_code == 404
