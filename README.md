@@ -37,6 +37,8 @@ python -m pip install -e ".[dev]"
 uvicorn app.main:app --reload
 ```
 
+The app stores local sample data in `portfolio.db`. Delete that file to reset the local SQLite database.
+
 Once the server is running, open:
 
 - Swagger UI: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
@@ -69,7 +71,7 @@ curl -X POST http://127.0.0.1:8000/projects \
   }'
 ```
 
-Create a task for that project:
+Create a task for that project, replacing `1` with the project ID returned above:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/projects/1/tasks \
@@ -81,7 +83,7 @@ curl -X POST http://127.0.0.1:8000/projects/1/tasks \
   }'
 ```
 
-Update a task:
+Update a task, replacing `1` with the task ID returned above:
 
 ```bash
 curl -X PATCH http://127.0.0.1:8000/tasks/1 \
