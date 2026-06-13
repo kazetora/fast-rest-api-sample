@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import create_db_and_tables
-from app.routers import health, projects
+from app.routers import health, projects, tasks
 
 
 @asynccontextmanager
@@ -23,6 +23,7 @@ def create_app(create_tables_on_startup: bool = True) -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(projects.router)
+    app.include_router(tasks.router)
     return app
 
 
